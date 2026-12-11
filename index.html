@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ProFlex | Official Gaming Realm</title>
+  <link rel="icon" type="image/png" href="download (1).jfif">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --purple-light: #c77dff;
+      --purple-main: #8b3dff;
+      --pink-neon: #ff3e9d;
+      --red-neon: #ff2e55;
+      --text-main: #ffffff;
+      --text-muted: #d0bfff;
+      --border-glow: rgba(255, 112, 166, 0.35);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Outfit', sans-serif;
+    }
+
+    body {
+      background: radial-gradient(circle at 18% 12%, #321359 0%, #160a29 48%, #090512 100%);
+      color: var(--text-main);
+      min-height: 100vh;
+      overflow-x: hidden;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Animated Ambient Orbs */
+    .bg-orb {
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(100px);
+      z-index: -2;
+      opacity: 0.58;
+      animation: floatOrb 12s ease-in-out infinite alternate;
+      pointer-events: none;
+    }
+    .orb-1 {
+      width: 440px;
+      height: 440px;
+      background: #9d4edd;
+      top: -90px;
+      left: -90px;
+    }
+    .orb-2 {
+      width: 480px;
+      height: 480px;
+      background: #ff2e55;
+      bottom: -80px;
+      right: -100px;
+      animation-delay: -4s;
+    }
+    .orb-3 {
+      width: 360px;
+      height: 360px;
+      background: #ff3e9d;
+      top: 42%;
+      left: 40%;
+      opacity: 0.28;
+      animation-delay: -8s;
+    }
+
+    @keyframes floatOrb {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(40px, -35px) scale(1.12); }
+    }
+
+    #particle-canvas {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+    }
+
+    .container {
+      max-width: 1120px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 22px 20px 54px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Navbar */
+    .navbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 14px 24px;
+      background: rgba(24, 14, 44, 0.82);
+      backdrop-filter: blur(16px);
+      border: 1px solid var(--border-glow);
+      border-radius: 20px;
+      box-shadow: 0 12px 35px rgba(139, 61, 255, 0.22);
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: #fff;
+    }
+
+    .logo-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--purple-main), var(--pink-neon), var(--red-neon));
+      display: grid;
+      place-items: center;
+      font-size: 20px;
+      box-shadow: 0 0 20px rgba(255, 62, 157, 0.6);
+      animation: pulseGlow 2.4s infinite alternate;
+    }
+
+    @keyframes pulseGlow {
+      0% { box-shadow: 0 0 12px rgba(199, 125, 255, 0.5); }
+      100% { box-shadow: 0 0 26px rgba(255, 46, 85, 0.8); }
+    }
+
+    .logo-text {
+      font-size: 1.5rem;
+      font-weight: 900;
+      background: linear-gradient(90deg, #e0aaff, #ff70a6, #ff4d6d);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      letter-spacing: 0.4px;
+    }
+
+    .sub-btn {
+      background: linear-gradient(90deg, var(--red-neon), var(--pink-neon));
+      color: #fff;
+      text-decoration: none;
+      font-weight: 800;
+      font-size: 0.92rem;
+      padding: 11px 22px;
+      border-radius: 12px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      box-shadow: 0 6px 22px rgba(255, 46, 85, 0.48);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .sub-btn:hover {
+      transform: translateY(-2px) scale(1.03);
+      box-shadow: 0 10px 28px rgba(255, 62, 157, 0.72);
+    }
+
+    /* Center Showcase */
+    .center-showcase {
+      margin: auto 0;
+      padding-top: 32px;
+    }
+
+    .channel-card {
+      border-radius: 30px;
+      background: linear-gradient(155deg, rgba(38, 20, 72, 0.88), rgba(18, 10, 34, 0.95));
+      border: 1.5px solid rgba(255, 112, 166, 0.35);
+      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.6), 0 0 45px rgba(255, 62, 157, 0.18);
+      overflow: hidden;
+      text-align: center;
+      position: relative;
+    }
+
+    /* Enhanced Banner with Purple-Pink-Red Blend */
+    .banner-wrapper {
+      width: 100%;
+      height: 295px;
+      position: relative;
+      background: linear-gradient(125deg, #4a148c, #9c27b0, #ff2e55);
+      overflow: hidden;
+      border-bottom: 1.5px solid rgba(255, 112, 166, 0.35);
+    }
+
+    .banner-wrapper img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      display: block;
+      filter: contrast(1.08) saturate(1.18) brightness(0.95);
+      transition: transform 0.6s ease;
+    }
+
+    .channel-card:hover .banner-wrapper img {
+      transform: scale(1.025);
+    }
+
+    /* Neon Purple + Red + Pink Color Grading Overlay */
+    .banner-wrapper::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        135deg,
+        rgba(157, 78, 221, 0.24),
+        rgba(255, 62, 157, 0.16),
+        rgba(255, 46, 85, 0.24)
+      );
+      mix-blend-mode: soft-light;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .banner-wrapper::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to bottom, transparent 48%, rgba(18, 10, 34, 0.94) 100%);
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    /* Center Profile Pic Below Banner Edge (Clean & Sharp) */
+    .profile-center {
+      margin-top: 22px;
+      position: relative;
+      z-index: 4;
+      display: inline-grid;
+      place-items: center;
+      width: 168px;
+      height: 168px;
+    }
+
+    .portal-ring {
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      border: 3px solid transparent;
+      border-top-color: var(--pink-neon);
+      border-right-color: var(--purple-light);
+      border-bottom-color: var(--red-neon);
+      box-shadow: 0 0 28px rgba(255, 62, 157, 0.55);
+      animation: spinPortal 6s linear infinite;
+    }
+
+    @keyframes spinPortal {
+      to { transform: rotate(360deg); }
+    }
+
+    .avatar-circle {
+      width: 148px;
+      height: 148px;
+      border-radius: 50%;
+      overflow: hidden;
+      border: 3px solid #ff70a6;
+      background: #1a1030;
+      box-shadow: 0 12px 34px rgba(255, 46, 85, 0.5);
+      animation: heroFloat 3.2s ease-in-out infinite alternate;
+    }
+
+    .avatar-circle img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      filter: contrast(1.06) saturate(1.12);
+    }
+
+    @keyframes heroFloat {
+      0% { transform: translateY(0px); }
+      100% { transform: translateY(-7px); }
+    }
+
+    /* Channel Info */
+    .channel-info {
+      padding: 16px 26px 42px;
+    }
+
+    .channel-title {
+      font-size: clamp(2rem, 4vw, 3.05rem);
+      font-weight: 900;
+      letter-spacing: -0.4px;
+      text-transform: uppercase;
+    }
+
+    .channel-title span {
+      background: linear-gradient(90deg, #ff4d6d, #ff758f, #c77dff);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .channel-handle {
+      margin-top: 6px;
+      color: var(--text-muted);
+      font-size: 1.05rem;
+      font-weight: 600;
+    }
+
+    .stats-row {
+      margin-top: 24px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 14px;
+    }
+
+    .stat-chip {
+      background: rgba(199, 125, 255, 0.12);
+      border: 1px solid rgba(255, 117, 143, 0.38);
+      padding: 12px 24px;
+      border-radius: 16px;
+      min-width: 130px;
+      transition: transform 0.2s, border-color 0.2s;
+    }
+
+    .stat-chip:hover {
+      transform: translateY(-3px);
+      border-color: var(--pink-neon);
+    }
+
+    .stat-chip b {
+      display: block;
+      font-size: 1.28rem;
+      color: #fff;
+    }
+
+    .stat-chip small {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      letter-spacing: 0.7px;
+      text-transform: uppercase;
+    }
+
+    .cta-row {
+      margin-top: 28px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 14px;
+    }
+
+    .secondary-btn {
+      background: rgba(199, 125, 255, 0.15);
+      border: 1.5px solid rgba(199, 125, 255, 0.48);
+      color: #fff;
+      text-decoration: none;
+      font-weight: 800;
+      font-size: 0.92rem;
+      padding: 11px 22px;
+      border-radius: 12px;
+      transition: 0.2s;
+    }
+
+    .secondary-btn:hover {
+      background: rgba(255, 62, 157, 0.24);
+      border-color: #ff70a6;
+      transform: translateY(-2px);
+    }
+
+    @media (max-width: 640px) {
+      .banner-wrapper {
+        height: 190px;
+      }
+      .profile-center {
+        margin-top: 16px;
+        width: 144px;
+        height: 144px;
+      }
+      .avatar-circle {
+        width: 128px;
+        height: 128px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Glowing Background Orbs & Floating Pixels -->
+  <div class="bg-orb orb-1"></div>
+  <div class="bg-orb orb-2"></div>
+  <div class="bg-orb orb-3"></div>
+  <canvas id="particle-canvas"></canvas>
+
+  <div class="container">
+    <!-- Top Navbar -->
+    <nav class="navbar">
+      <a href="#" class="logo">
+        
+        <span class="logo-text">ProFlex</span>
+      </a>
+
+      <a href="https://www.youtube.com/@TheProflexofficial?sub_confirmation=1" target="_blank" class="sub-btn">
+        ▶ SUBSCRIBE (184+)
+      </a>
+    </nav>
+
+    <!-- Center Banner + Profile Pic Card -->
+    <main class="center-showcase">
+      <div class="channel-card">
+        <!-- Banner -->
+        <div class="banner-wrapper">
+          <img src="download.jfif" alt="ProFlex Channel Banner" onerror="this.style.display='none'">
+        </div>
+
+        <!-- Beech mein Profile Pic -->
+        <div class="profile-center">
+          
+          <div class="avatar-circle">
+            <img src="Profile.jpg.jpg" alt="ProFlex Profile Pic">
+          </div>
+        </div>
+
+        <div class="channel-info">
+          <h1 class="channel-title">WELCOME TO <span>PROFLEX</span></h1>
+          <p class="channel-handle">@TheProflexofficial &nbsp;|&nbsp; Official Minecraft & Gaming Realm</p>
+
+          <div class="stats-row">
+            <div class="stat-chip">
+              <b>184+</b>
+              <small>Subscribers</small>
+            </div>
+            <div class="stat-chip">
+              <b>78+</b>
+              <small>Videos</small>
+            </div>
+            <div class="stat-chip">
+              <b>26K+</b>
+              <small>Top Viral Short</small>
+            </div>
+          </div>
+
+          <div class="cta-row">
+            <a href="https://www.youtube.com/@TheProflexofficial?sub_confirmation=1" target="_blank" class="sub-btn">
+              ▶ SUBSCRIBE ON YOUTUBE
+            </a>
+            <a href="https://www.youtube.com/@TheProflexofficial/shorts" target="_blank" class="secondary-btn">
+              🔥 WATCH SHORTS
+            </a>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    /* Animated Floating Pixel Particles */
+    const canvas = document.getElementById("particle-canvas");
+    const ctx = canvas.getContext("2d");
+    let particles = [];
+
+    function resizeCanvas() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+    window.addEventListener("resize", resizeCanvas);
+    resizeCanvas();
+
+    const colors = ["#c77dff", "#ff3e9d", "#ff2e55", "#e0aaff"];
+    for (let i = 0; i < 45; i++) {
+      particles.push({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height,
+        size: Math.random() * 6 + 3,
+        speedY: -(Math.random() * 0.65 + 0.2),
+        speedX: (Math.random() - 0.5) * 0.35,
+        color: colors[Math.floor(Math.random() * colors.length)],
+        alpha: Math.random() * 0.65 + 0.2
+      });
+    }
+
+    function animateParticles() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      particles.forEach(p => {
+        p.y += p.speedY;
+        p.x += p.speedX;
+        if (p.y < -10) p.y = canvas.height + 10;
+        if (p.x < -10) p.x = canvas.width + 10;
+        if (p.x > canvas.width + 10) p.x = -10;
+
+        ctx.globalAlpha = p.alpha;
+        ctx.fillStyle = p.color;
+        ctx.fillRect(p.x, p.y, p.size, p.size);
+      });
+      requestAnimationFrame(animateParticles);
+    }
+    animateParticles();
+  </script>
+</body>
+</html>
